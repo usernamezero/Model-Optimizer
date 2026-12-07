@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>lora - Model Optimizer 0.0.1.dev1+g7b020275a</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="mode" href="modelopt.torch.quantization.mode.html" /><link rel="prev" title="utils" href="modelopt.torch.quantization.linear_attention.utils.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>lora - Model Optimizer 0.0.1.dev1+g248a4f2ba</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="mode" href="modelopt.torch.quantization.mode.html" /><link rel="prev" title="utils" href="modelopt.torch.quantization.linear_attention.utils.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/4_distillation.html">Distillation</a></li>
@@ -140,6 +147,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -193,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -328,12 +337,15 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.tensor_quant.html">tensor_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.utils.html">utils</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.sparsity.html">sparsity</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.attention_sparsity.html">attention_sparsity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.sparsification.html">sparsification</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.weight_sparsity.html">weight_sparsity</a></li>
 </ul>
 </li>
@@ -342,8 +354,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
@@ -360,7 +374,6 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.cpp_extension.html">cpp_extension</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.dataset_utils.html">dataset_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.distributed.html">distributed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.env.html">env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.fsdp2_utils.html">fsdp2_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.graph.html">graph</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.import_utils.html">import_utils</a></li>
@@ -410,7 +423,9 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.quantization.lora.QuantLoRAConfig.target_modules"><code class="docutils literal notranslate"><span class="pre">QuantLoRAConfig.target_modules</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.lora.enable_quant_input_gradients"><code class="docutils literal notranslate"><span class="pre">enable_quant_input_gradients()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.lora.enable_quant_lora"><code class="docutils literal notranslate"><span class="pre">enable_quant_lora()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.lora.has_quant_lora"><code class="docutils literal notranslate"><span class="pre">has_quant_lora()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.lora.merge_quant_lora"><code class="docutils literal notranslate"><span class="pre">merge_quant_lora()</span></code></a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
@@ -471,8 +486,14 @@ data-aria-dark="Switch to auto color mode">
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.quantization.lora.enable_quant_lora" title="modelopt.torch.quantization.lora.enable_quant_lora"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enable_quant_lora</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.quantization.lora.enable_quant_input_gradients" title="modelopt.torch.quantization.lora.enable_quant_input_gradients"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enable_quant_input_gradients</span></code></a></p></td>
+<td><p>Enable activation gradients, recording their wrappers for ModelOpt restoration.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.quantization.lora.enable_quant_lora" title="modelopt.torch.quantization.lora.enable_quant_lora"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enable_quant_lora</span></code></a></p></td>
 <td><p>Freeze a fake-quantized backbone and add zero-initialized, mergeable adapters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.quantization.lora.has_quant_lora" title="modelopt.torch.quantization.lora.has_quant_lora"><code class="xref py py-obj docutils literal notranslate"><span class="pre">has_quant_lora</span></code></a></p></td>
+<td><p>Return whether the model contains unmerged quantization-aware LoRA adapters.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.quantization.lora.merge_quant_lora" title="modelopt.torch.quantization.lora.merge_quant_lora"><code class="xref py py-obj docutils literal notranslate"><span class="pre">merge_quant_lora</span></code></a></p></td>
 <td><p>Merge adapters into floating-point weights, retaining quantizers for deployment export.</p></td>
@@ -509,6 +530,23 @@ data-aria-dark="Switch to auto color mode">
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.lora.enable_quant_input_gradients">
+<span class="sig-name descname"><span class="pre">enable_quant_input_gradients</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.lora.enable_quant_input_gradients" title="Link to this definition">#</a></dt>
+<dd><p>Enable activation gradients, recording their wrappers for ModelOpt restoration.</p>
+<p>Call before DDP and optimizer construction. This does not change parameter
+trainability; the training recipe still selects parameters on every launch.
+Raise if no registered activation boundary or quantizer is available.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model</strong> (<em>Module</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Module</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.quantization.lora.enable_quant_lora">
 <span class="sig-name descname"><span class="pre">enable_quant_lora</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.lora.enable_quant_lora" title="Link to this definition">#</a></dt>
 <dd><p>Freeze a fake-quantized backbone and add zero-initialized, mergeable adapters.</p>
@@ -523,6 +561,20 @@ ModelOpt checkpoint APIs to reconstruct adapters before loading tensor/optimizer
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>Module</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.lora.has_quant_lora">
+<span class="sig-name descname"><span class="pre">has_quant_lora</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.lora.has_quant_lora" title="Link to this definition">#</a></dt>
+<dd><p>Return whether the model contains unmerged quantization-aware LoRA adapters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model</strong> (<em>Module</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
 </dd>
 </dl>
 </dd></dl>

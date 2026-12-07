@@ -1,5 +1,5 @@
-env
-===
+searcher
+========
 
 .. List the submodules
 
@@ -15,7 +15,7 @@ env
    __module__ should be manually overridden -- i.e. in the ``__init__.py`` which contains ``from xxx import YYY``,
    add in ``YYY.__module__ = __name__``.
 
-.. automodule:: modelopt.torch.utils.env
+.. automodule:: modelopt.torch.sparsity.attention_sparsity.searcher
    :members:
    :undoc-members:
 
@@ -26,18 +26,17 @@ env
    .. Overview table of available classes in the module
    
    
+   .. rubric:: Classes
+
+   .. autosummary::
+      :nosignatures:
+   
+      SparseAttentionSearcher
+   
    
 
 
    .. Overview table of available functions in the module
    
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-      :nosignatures:
-   
-      ep_degree
-      fsdp_size
    
    

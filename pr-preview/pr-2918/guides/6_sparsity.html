@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sparsity - Model Optimizer 0.0.1.dev1+g7b020275a</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="NAS" href="7_nas.html" /><link rel="prev" title="Speculative Decoding" href="5_speculative_decoding.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sparsity - Model Optimizer 0.0.1.dev1+g248a4f2ba</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="NAS" href="7_nas.html" /><link rel="prev" title="Speculative Decoding" href="5_speculative_decoding.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="4_distillation.html">Distillation</a></li>
@@ -140,6 +147,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/modelopt.env.html">env</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/generated/modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../reference/generated/modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -193,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/generated/modelopt.torch.html">torch</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -328,12 +337,15 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.qtensor.html">qtensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.repair.html">repair</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.tensor_quant.html">tensor_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.utils.html">utils</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.html">sparsity</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.attention_sparsity.html">attention_sparsity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.sparsification.html">sparsification</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.weight_sparsity.html">weight_sparsity</a></li>
 </ul>
 </li>
@@ -342,8 +354,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.utils.html">utils</a></li>
@@ -360,7 +374,6 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.cpp_extension.html">cpp_extension</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.dataset_utils.html">dataset_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.distributed.html">distributed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.env.html">env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.fsdp2_utils.html">fsdp2_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.graph.html">graph</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.import_utils.html">import_utils</a></li>
@@ -405,6 +418,7 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
 <li><a class="reference internal" href="#introduction">Introduction</a></li>
 <li><a class="reference internal" href="#post-training-sparsification">Post-Training Sparsification</a><ul>
+<li><a class="reference internal" href="#sparse-attention">Sparse attention</a></li>
 <li><a class="reference internal" href="#save-and-restore-the-sparse-model">Save and restore the sparse model</a></li>
 </ul>
 </li>
@@ -449,15 +463,15 @@ data-aria-dark="Switch to auto color mode">
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>ModelOpt’s Sparsity module (<a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.html#module-modelopt.torch.sparsity" title="modelopt.torch.sparsity"><code class="xref py py-mod docutils literal notranslate"><span class="pre">modelopt.torch.sparsity</span></code></a>) enables
-you to sparsify the weights of your model. This can be useful for reducing the memory footprint of
-your model and can also be used to speed up inference.</p>
+you to sparsify the weights and the attention of your model. This can be useful for reducing the
+memory footprint of your model and can also be used to speed up inference.</p>
 <p>Follow the steps described below to obtain a model with sparse weights using ModelOpt’s Sparsity
 module <a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.html#module-modelopt.torch.sparsity" title="modelopt.torch.sparsity"><code class="xref py py-mod docutils literal notranslate"><span class="pre">modelopt.torch.sparsity</span></code></a>:</p>
 <ol class="arabic simple">
 <li><p><strong>Training</strong>:You can either train your model using the existing training pipeline or load a
 pre-trained checkpoint for your model.</p></li>
 <li><p><strong>Sparsification</strong>: Sparsify the model using the provided
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">mts.sparsify</span></code> API.</p></li>
+<a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.sparsification.html#modelopt.torch.sparsity.sparsification.sparsify" title="modelopt.torch.sparsity.sparsification.sparsify"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mts.sparsify</span></code></a> API.</p></li>
 <li><p><strong>Checkpoint and re-load</strong>: Save the model via <a class="reference internal" href="../reference/generated/modelopt.torch.opt.conversion.html#modelopt.torch.opt.conversion.save" title="modelopt.torch.opt.conversion.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mto.save</span></code></a>
 and restore via <a class="reference internal" href="../reference/generated/modelopt.torch.opt.conversion.html#modelopt.torch.opt.conversion.restore" title="modelopt.torch.opt.conversion.restore"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mto.restore</span></code></a>. See
 <a class="reference internal" href="2_save_load.html#save-restore"><span class="std std-ref">saving and loading of ModelOpt-modified model</span></a> to learn more.</p></li>
@@ -469,8 +483,8 @@ and restore via <a class="reference internal" href="../reference/generated/model
 <span id="sparsity-pts"></span><h2>Post-Training Sparsification<a class="headerlink" href="#post-training-sparsification" title="Link to this heading">#</a></h2>
 <p>Post-training sparsification is the process of converting a dense model to a sparse model without
 retraining. The simplest way to sparsify a model is to use
-the <code class="xref py py-meth docutils literal notranslate"><span class="pre">mts.sparsify</span></code> API.</p>
-<p>The <code class="xref py py-meth docutils literal notranslate"><span class="pre">mts.sparsify</span></code> API takes a sparsity
+the <a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.sparsification.html#modelopt.torch.sparsity.sparsification.sparsify" title="modelopt.torch.sparsity.sparsification.sparsify"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mts.sparsify</span></code></a> API.</p>
+<p>The <a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.sparsification.html#modelopt.torch.sparsity.sparsification.sparsify" title="modelopt.torch.sparsity.sparsification.sparsify"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mts.sparsify</span></code></a> API takes a sparsity
 config and a sparsity format as input and returns a sparse model. The sparsity config is a
 dictionary specifying the layers to sparsify and the optional dataloader for
 calibration in data-driven sparsity, e.g., SparseGPT.</p>
@@ -503,6 +517,22 @@ and data-driven sparsity, respectively.</p>
 <code class="docutils literal notranslate"><span class="pre">sparsegpt</span></code>. <cite>sparse_magnitude</cite> does not require <cite>data_loader</cite> as it uses magnitude-based
 method for thresholding.</p>
 </div>
+<section id="sparse-attention">
+<h3>Sparse attention<a class="headerlink" href="#sparse-attention" title="Link to this heading">#</a></h3>
+<p>Given a sparse attention config instead of a mode, the same API applies sparse attention, e.g.,
+skip-softmax with a fixed threshold (<code class="docutils literal notranslate"><span class="pre">mts.SKIP_SOFTMAX_DEFAULT</span></code>) or with a threshold calibrated
+on generated RULER data (<code class="docutils literal notranslate"><span class="pre">mts.SKIP_SOFTMAX_CALIB</span></code>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">model</span> <span class="o">=</span> <span class="n">mts</span><span class="o">.</span><span class="n">sparsify</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">mts</span><span class="o">.</span><span class="n">SKIP_SOFTMAX_CALIB</span><span class="p">)</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="c1"># Weight and attention sparsity can be combined in one call</span>
+</span><span data-line="4"><span class="n">model</span> <span class="o">=</span> <span class="n">mts</span><span class="o">.</span><span class="n">sparsify</span><span class="p">(</span>
+</span><span data-line="5">    <span class="n">model</span><span class="p">,</span> <span class="p">[(</span><span class="s2">"sparsegpt"</span><span class="p">,</span> <span class="p">{}),</span> <span class="p">(</span><span class="s2">"sparse_attention"</span><span class="p">,</span> <span class="n">mts</span><span class="o">.</span><span class="n">SKIP_SOFTMAX_DEFAULT</span><span class="p">)],</span> <span class="n">config</span><span class="o">=</span><span class="n">sparsity_config</span>
+</span><span data-line="6"><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>See the <a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer/tree/main/examples/llm_sparsity/attention_sparsity" rel="noopener noreferrer" target="_blank">attention sparsity example</a>
+for all methods and options.</p>
+</section>
 <section id="save-and-restore-the-sparse-model">
 <h3>Save and restore the sparse model<a class="headerlink" href="#save-and-restore-the-sparse-model" title="Link to this heading">#</a></h3>
 <p>To store the sparse model for future usage, call
@@ -535,10 +565,11 @@ weight is accessed.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><code class="xref py py-meth docutils literal notranslate"><span class="pre">mts.export()</span></code> will export the sparse
+<p><a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.sparsification.html#modelopt.torch.sparsity.sparsification.export" title="modelopt.torch.sparsity.sparsification.export"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mts.export()</span></code></a> will export the sparse
 model to a plain pytorch model. The sparse masks will be applied to model weights and all the
 sparse metadata will be removed. After exporting, sparsity will no longer be enforced during
-subsequent fine-tuning. If you want to continue fine-tuning, do not export the model.</p>
+subsequent fine-tuning. If you want to continue fine-tuning, do not export the model. Sparse
+attention needs no export and stays applied.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>

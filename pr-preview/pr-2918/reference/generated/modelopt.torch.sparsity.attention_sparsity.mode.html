@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>mode - Model Optimizer 0.0.1.dev1+g7b020275a</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="model_sparsify" href="modelopt.torch.sparsity.attention_sparsity.model_sparsify.html" /><link rel="prev" title="methods" href="modelopt.torch.sparsity.attention_sparsity.methods.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>mode - Model Optimizer 0.0.1.dev1+g248a4f2ba</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="model_sparsify" href="modelopt.torch.sparsity.attention_sparsity.model_sparsify.html" /><link rel="prev" title="methods" href="modelopt.torch.sparsity.attention_sparsity.methods.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/4_distillation.html">Distillation</a></li>
@@ -140,6 +147,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -193,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -328,12 +337,15 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.tensor_quant.html">tensor_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.utils.html">utils</a></li>
 </ul>
 </li>
 <li class="toctree-l3 current"><a class="reference internal" href="modelopt.torch.sparsity.html">sparsity</a><ul class="current">
 <li class="toctree-l4 current"><a class="reference internal" href="modelopt.torch.sparsity.attention_sparsity.html">attention_sparsity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.sparsification.html">sparsification</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.weight_sparsity.html">weight_sparsity</a></li>
 </ul>
 </li>
@@ -342,8 +354,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
@@ -360,7 +374,6 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.cpp_extension.html">cpp_extension</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.dataset_utils.html">dataset_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.distributed.html">distributed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.env.html">env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.fsdp2_utils.html">fsdp2_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.graph.html">graph</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.import_utils.html">import_utils</a></li>
@@ -406,10 +419,9 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor"><code class="docutils literal notranslate"><span class="pre">SparseAttentionModeDescriptor</span></code></a><ul>
 <li><a class="reference internal" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.config_class"><code class="docutils literal notranslate"><span class="pre">SparseAttentionModeDescriptor.config_class</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.convert"><code class="docutils literal notranslate"><span class="pre">SparseAttentionModeDescriptor.convert</span></code></a></li>
-<li><a class="reference internal" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.export_mode"><code class="docutils literal notranslate"><span class="pre">SparseAttentionModeDescriptor.export_mode</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.name"><code class="docutils literal notranslate"><span class="pre">SparseAttentionModeDescriptor.name</span></code></a></li>
-<li><a class="reference internal" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.next_prohibited_modes"><code class="docutils literal notranslate"><span class="pre">SparseAttentionModeDescriptor.next_prohibited_modes</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.restore"><code class="docutils literal notranslate"><span class="pre">SparseAttentionModeDescriptor.restore</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.search_algorithm"><code class="docutils literal notranslate"><span class="pre">SparseAttentionModeDescriptor.search_algorithm</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.update_for_new_mode"><code class="docutils literal notranslate"><span class="pre">SparseAttentionModeDescriptor.update_for_new_mode</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.update_for_save"><code class="docutils literal notranslate"><span class="pre">SparseAttentionModeDescriptor.update_for_save</span></code></a></li>
 </ul>
@@ -493,27 +505,21 @@ computational complexity and memory usage in transformer models.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.export_mode">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">export_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.export_mode" title="Link to this definition">#</a></dt>
-<dd><p>The mode that corresponds to the export mode of this mode.</p>
-</dd></dl>
-
-<dl class="py property">
 <dt class="sig sig-object py" id="modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.name">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.name" title="Link to this definition">#</a></dt>
 <dd><p>Returns the value (str representation) of the mode.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.next_prohibited_modes">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">next_prohibited_modes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.next_prohibited_modes" title="Link to this definition">#</a></dt>
-<dd><p>Modes that should not be applied after this mode.</p>
-</dd></dl>
-
-<dl class="py property">
 <dt class="sig sig-object py" id="modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.restore">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">restore</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Module</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="modelopt.torch.opt.config.html#modelopt.torch.opt.config.ModeloptBaseConfig" title="modelopt.torch.opt.config.ModeloptBaseConfig"><span class="pre">ModeloptBaseConfig</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Module</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.restore" title="Link to this definition">#</a></dt>
 <dd><p>The mode’s entrypoint for restoring a model.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.search_algorithm">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">search_algorithm</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="modelopt.torch.fastgen.config.html#modelopt.torch.fastgen.config.EMAConfig.type" title="modelopt.torch.fastgen.config.EMAConfig.type"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="modelopt.torch.opt.searcher.html#modelopt.torch.opt.searcher.BaseSearcher" title="modelopt.torch.opt.searcher.BaseSearcher"><span class="pre">BaseSearcher</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#modelopt.torch.sparsity.attention_sparsity.mode.SparseAttentionModeDescriptor.search_algorithm" title="Link to this definition">#</a></dt>
+<dd><p>Specifies the search algorithm for the mode.</p>
 </dd></dl>
 
 <dl class="py property">

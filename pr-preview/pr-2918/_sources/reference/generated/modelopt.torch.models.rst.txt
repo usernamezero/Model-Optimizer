@@ -35,6 +35,7 @@ models
       ExportSpec
       MoESpec
       ModelSpec
+      PTQSpec
       SpecSection
    
    
@@ -48,9 +49,11 @@ models
    .. autosummary::
       :nosignatures:
    
+      get_ptq_spec
       get_spec
       get_specs
       hf_model_type
+      import_model_modules
       is_moe
       list_all_possible
       match_class_names

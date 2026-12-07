@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>env - Model Optimizer 0.0.1.dev1+g7b020275a</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="fsdp2_utils" href="modelopt.torch.utils.fsdp2_utils.html" /><link rel="prev" title="distributed" href="modelopt.torch.utils.distributed.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>mtp - Model Optimizer 0.0.1.dev1+g248a4f2ba</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="adapter" href="modelopt.torch.speculative.mtp.adapter.html" /><link rel="prev" title="mode" href="modelopt.torch.speculative.mode.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -24,7 +24,7 @@
 }
 </style>
     
-  <meta property="og:type" content="website"/><meta property="og:title" content="env"/>
+  <meta property="og:type" content="website"/><meta property="og:title" content="mtp"/>
     <meta name="twitter:card" content="summary"/>
   </head>
 <body><div class="sy-head">
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/4_distillation.html">Distillation</a></li>
@@ -140,6 +147,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -193,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -328,22 +337,27 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.tensor_quant.html">tensor_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.utils.html">utils</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.sparsity.html">sparsity</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.attention_sparsity.html">attention_sparsity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.sparsification.html">sparsification</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.weight_sparsity.html">weight_sparsity</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="modelopt.torch.speculative.html">speculative</a><ul>
+<li class="toctree-l3 current"><a class="reference internal" href="modelopt.torch.speculative.html">speculative</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
@@ -356,11 +370,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.trace.tracer.html">tracer</a></li>
 </ul>
 </li>
-<li class="toctree-l3 current"><a class="reference internal" href="modelopt.torch.utils.html">utils</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="modelopt.torch.utils.html">utils</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.cpp_extension.html">cpp_extension</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.dataset_utils.html">dataset_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.distributed.html">distributed</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.fsdp2_utils.html">fsdp2_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.graph.html">graph</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.import_utils.html">import_utils</a></li>
@@ -402,11 +415,7 @@ data-aria-dark="Switch to auto color mode">
     <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
       <i class="i-lucide close"></i>
     </button>
-    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
-<li><a class="reference internal" href="#modelopt.torch.utils.env.ep_degree"><code class="docutils literal notranslate"><span class="pre">ep_degree()</span></code></a></li>
-<li><a class="reference internal" href="#modelopt.torch.utils.env.fsdp_size"><code class="docutils literal notranslate"><span class="pre">fsdp_size()</span></code></a></li>
-</ul>
-</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
   <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
   <main class="sy-main w-full max-sm:max-w-full print:pt-6">
@@ -430,11 +439,11 @@ data-aria-dark="Switch to auto color mode">
         <span>/</span>
         <meta itemprop="position" content="3" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a itemprop="item" href="modelopt.torch.utils.html"><span itemprop="name">utils</span></a>
+        <a itemprop="item" href="modelopt.torch.speculative.html"><span itemprop="name">speculative</span></a>
         <span>/</span>
         <meta itemprop="position" content="4" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <strong itemprop="name">env</strong>
+        <strong itemprop="name">mtp</strong>
         <meta itemprop="position" content="5" />
       </li></ol>
     <div class="xl:hidden ml-1">
@@ -447,53 +456,19 @@ data-aria-dark="Switch to auto color mode">
 </div><div class="flex flex-col break-words justify-between">
       <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
   <article class="yue dark-code" role="main">
-          <section id="env">
-<h1>env<a class="headerlink" href="#env" title="Link to this heading">#</a></h1>
-<p id="module-modelopt.torch.utils.env">The <code class="docutils literal notranslate"><span class="pre">MODELOPT_*</span></code> environment-variable knobs of distributed HuggingFace model loading.</p>
-<p>Each knob is a small accessor that reads <code class="docutils literal notranslate"><span class="pre">os.environ</span></code> <em>at call time</em>, not at import: a launcher sets
-them before it forks the distributed workers, and tests may override them, so the live value is what
-matters. Callers do <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">modelopt.torch.utils</span> <span class="pre">import</span> <span class="pre">env</span></code> then <code class="docutils literal notranslate"><span class="pre">env.ep_degree()</span></code>.</p>
-<p>Distribution plan (see <code class="docutils literal notranslate"><span class="pre">resolve_distribution_plan</span></code>):</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">MODELOPT_EP_DEGREE</span></code>: expert-parallel degree; <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>/unset -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MODELOPT_FSDP_SIZE</span></code>: the dense layout. <code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code> replicates it; <code class="docutils literal notranslate"><span class="pre">&quot;world&quot;</span></code>, or the world size as a
-number, FSDP2-shards it over every rank; <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>/unset -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>.</p></li>
-</ul>
-<p class="rubric">Functions</p>
+          <section id="mtp">
+<h1>mtp<a class="headerlink" href="#mtp" title="Link to this heading">#</a></h1>
+<p class="rubric">Modules</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.env.ep_degree" title="modelopt.torch.utils.env.ep_degree"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ep_degree</span></code></a></p></td>
-<td><p>Expert-parallel degree knob for <code class="docutils literal notranslate"><span class="pre">resolve_distribution_plan</span></code>; blank/unset -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.env.fsdp_size" title="modelopt.torch.utils.env.fsdp_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fsdp_size</span></code></a></p></td>
-<td><p>Dense-sharding knob for <code class="docutils literal notranslate"><span class="pre">resolve_distribution_plan</span></code>; blank/unset -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="modelopt.torch.speculative.mtp.adapter.html#module-modelopt.torch.speculative.mtp.adapter" title="modelopt.torch.speculative.mtp.adapter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">modelopt.torch.speculative.mtp.adapter</span></code></a></p></td>
+<td><p>Adapter dispatch for checkpoint-native MTP training.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<dl class="py function">
-<dt class="sig sig-object py" id="modelopt.torch.utils.env.ep_degree">
-<span class="sig-name descname"><span class="pre">ep_degree</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.utils.env.ep_degree" title="Link to this definition">#</a></dt>
-<dd><p>Expert-parallel degree knob for <code class="docutils literal notranslate"><span class="pre">resolve_distribution_plan</span></code>; blank/unset -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>str</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="modelopt.torch.utils.env.fsdp_size">
-<span class="sig-name descname"><span class="pre">fsdp_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.utils.env.fsdp_size" title="Link to this definition">#</a></dt>
-<dd><p>Dense-sharding knob for <code class="docutils literal notranslate"><span class="pre">resolve_distribution_plan</span></code>; blank/unset -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>str</em></p>
-</dd>
-</dl>
-</dd></dl>
-
+<p id="module-modelopt.torch.speculative.mtp">Checkpoint-native MTP adapters and model construction.</p>
 </section>
 
         </article><button class="back-to-top" type="button">
@@ -502,16 +477,16 @@ number, FSDP2-shards it over every rank; <code class="docutils literal notransla
   </svg>
   <span>Back to top</span>
 </button><div class="navigation flex print:hidden"><div class="navigation-prev">
-    <a href="modelopt.torch.utils.distributed.html">
+    <a href="modelopt.torch.speculative.mode.html">
       <i class="i-lucide chevron-left"></i>
       <div class="page-info">
-        <span>Previous</span><div class="title">distributed</div></div>
+        <span>Previous</span><div class="title">mode</div></div>
     </a>
   </div><div class="navigation-next">
-    <a href="modelopt.torch.utils.fsdp2_utils.html">
+    <a href="modelopt.torch.speculative.mtp.adapter.html">
       <div class="page-info">
         <span>Next</span>
-        <div class="title">fsdp2_utils</div>
+        <div class="title">adapter</div>
       </div>
       <i class="i-lucide chevron-right"></i>
     </a>

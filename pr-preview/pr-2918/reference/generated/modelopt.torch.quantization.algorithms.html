@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>algorithms - Model Optimizer 0.0.1.dev1+g7b020275a</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="backends" href="modelopt.torch.quantization.backends.html" /><link rel="prev" title="quantization" href="modelopt.torch.quantization.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>algorithms - Model Optimizer 0.0.1.dev1+g248a4f2ba</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="backends" href="modelopt.torch.quantization.backends.html" /><link rel="prev" title="quantization" href="modelopt.torch.quantization.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/4_distillation.html">Distillation</a></li>
@@ -140,6 +147,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -193,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -328,12 +337,15 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.tensor_quant.html">tensor_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.utils.html">utils</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.sparsity.html">sparsity</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.attention_sparsity.html">attention_sparsity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.sparsification.html">sparsification</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.weight_sparsity.html">weight_sparsity</a></li>
 </ul>
 </li>
@@ -342,8 +354,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
@@ -360,7 +374,6 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.cpp_extension.html">cpp_extension</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.dataset_utils.html">dataset_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.distributed.html">distributed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.env.html">env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.fsdp2_utils.html">fsdp2_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.graph.html">graph</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.import_utils.html">import_utils</a></li>
@@ -413,9 +426,12 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher"><code class="docutils literal notranslate"><span class="pre">AutoQuantizeKLDivSearcher</span></code></a><ul>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.default_search_config"><code class="docutils literal notranslate"><span class="pre">AutoQuantizeKLDivSearcher.default_search_config</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.estimate_sensitivity_scores"><code class="docutils literal notranslate"><span class="pre">AutoQuantizeKLDivSearcher.estimate_sensitivity_scores()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.method_config_keys"><code class="docutils literal notranslate"><span class="pre">AutoQuantizeKLDivSearcher.method_config_keys</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.method_name"><code class="docutils literal notranslate"><span class="pre">AutoQuantizeKLDivSearcher.method_name</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.run_search_with_stats"><code class="docutils literal notranslate"><span class="pre">AutoQuantizeKLDivSearcher.run_search_with_stats()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.sanitize_search_config"><code class="docutils literal notranslate"><span class="pre">AutoQuantizeKLDivSearcher.sanitize_search_config()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.scoring_config_from"><code class="docutils literal notranslate"><span class="pre">AutoQuantizeKLDivSearcher.scoring_config_from()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.scoring_config_keys"><code class="docutils literal notranslate"><span class="pre">AutoQuantizeKLDivSearcher.scoring_config_keys</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.AutoQuantizeSearcher"><code class="docutils literal notranslate"><span class="pre">AutoQuantizeSearcher</span></code></a></li>
@@ -437,12 +453,15 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.QuantRecipeHparam.get_score"><code class="docutils literal notranslate"><span class="pre">QuantRecipeHparam.get_score()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.QuantRecipeHparam.importance"><code class="docutils literal notranslate"><span class="pre">QuantRecipeHparam.importance</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.QuantRecipeHparam.restore_active_quantizers"><code class="docutils literal notranslate"><span class="pre">QuantRecipeHparam.restore_active_quantizers()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.QuantRecipeHparam.scored_choices"><code class="docutils literal notranslate"><span class="pre">QuantRecipeHparam.scored_choices</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.QuantRecipeHparam.set_calibration_recipe"><code class="docutils literal notranslate"><span class="pre">QuantRecipeHparam.set_calibration_recipe()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.QuantRecipeHparam.solver_choices"><code class="docutils literal notranslate"><span class="pre">QuantRecipeHparam.solver_choices</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.QuantRecipeHparam.weight_layouts"><code class="docutils literal notranslate"><span class="pre">QuantRecipeHparam.weight_layouts()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.estimate_quant_compression"><code class="docutils literal notranslate"><span class="pre">estimate_quant_compression()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.get_auto_quantize_config"><code class="docutils literal notranslate"><span class="pre">get_auto_quantize_config()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.algorithms.merge_auto_quantize_shards"><code class="docutils literal notranslate"><span class="pre">merge_auto_quantize_shards()</span></code></a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
@@ -520,6 +539,9 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.quantization.algorithms.get_auto_quantize_config" title="modelopt.torch.quantization.algorithms.get_auto_quantize_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_auto_quantize_config</span></code></a></p></td>
 <td><p>Build a flat quant config dict from auto_quantize search_state.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.quantization.algorithms.merge_auto_quantize_shards" title="modelopt.torch.quantization.algorithms.merge_auto_quantize_shards"><code class="xref py py-obj docutils literal notranslate"><span class="pre">merge_auto_quantize_shards</span></code></a></p></td>
+<td><p>Combine the states of every format shard of one search into an unsharded search state.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -594,6 +616,14 @@ minimizes the sum of per-layer auto_quantize scores while meeting the specified 
 <dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.default_search_config">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">default_search_config</span></span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.default_search_config" title="Link to this definition">#</a></dt>
 <dd><p>Get the default config for the searcher.</p>
+<p><code class="docutils literal notranslate"><span class="pre">context_quant_level</span></code>: the format the other searched groups take while one group’s
+candidates are scored (the scoring context). <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) leaves them unquantized.
+<code class="docutils literal notranslate"><span class="pre">&quot;lowest&quot;</span></code> quantizes each to its lowest-bit quantized candidate, and an int <code class="docutils literal notranslate"><span class="pre">k</span></code> to the
+<code class="docutils literal notranslate"><span class="pre">k</span></code>-th from the lowest, counting from 0 (so <code class="docutils literal notranslate"><span class="pre">0</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;lowest&quot;</span></code>) and capped at its
+highest. A score is then the KL at that operating point and also counts how a group’s
+error compounds with the others’; every candidate, BF16 included, is measured.
+<code class="docutils literal notranslate"><span class="pre">&quot;lowest&quot;</span></code> is a good default; in our sub-4-bit tests a context nearer the budget
+measured the same.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -604,6 +634,11 @@ minimizes the sum of per-layer auto_quantize scores while meeting the specified 
 </dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.method_config_keys">
+<span class="sig-name descname"><span class="pre">method_config_keys</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">frozenset</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({'context_quant_level'})</span></span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.method_config_keys" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.method_name">
 <span class="sig-name descname"><span class="pre">method_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'kl_div'</span></span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.method_name" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
@@ -612,7 +647,9 @@ minimizes the sum of per-layer auto_quantize scores while meeting the specified 
 <dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.run_search_with_stats">
 <span class="sig-name descname"><span class="pre">run_search_with_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_weight_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.run_search_with_stats" title="Link to this definition">#</a></dt>
 <dd><p>Run threshold-based binary search for KLDivergence loss based auto_quantize.</p>
-<p>We use binary search to minimize the max(per-layer score) while meeting the constraint.</p>
+<p>We use binary search to minimize the max(per-layer score) while meeting the constraint.
+A scoring context adds the same base damage to every candidate of every group, so a
+threshold on raw scores is meaningless; those scores are ranked by their sum instead.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -628,6 +665,25 @@ minimizes the sum of per-layer auto_quantize scores while meeting the specified 
 </dd>
 </dl>
 </dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.scoring_config_from">
+<span class="sig-name descname"><span class="pre">scoring_config_from</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.scoring_config_from" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">0</span></code> scores as <code class="docutils literal notranslate"><span class="pre">&quot;lowest&quot;</span></code>; record one spelling so each reuses the other’s scores.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>options</strong> (<em>dict</em><em> | </em><em>None</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>dict</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.scoring_config_keys">
+<span class="sig-name descname"><span class="pre">scoring_config_keys</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">frozenset</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({'context_quant_level'})</span></span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.AutoQuantizeKLDivSearcher.scoring_config_keys" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 
@@ -808,6 +864,12 @@ the compression ratio of the recipe.</p>
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.QuantRecipeHparam.scored_choices">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scored_choices</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#modelopt.torch.quantization.algorithms.QuantRecipe" title="modelopt.torch.quantization.algorithms.QuantRecipe"><span class="pre">QuantRecipe</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.QuantRecipeHparam.scored_choices" title="Link to this definition">#</a></dt>
+<dd><p>Choices whose sensitivity this process scores.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.QuantRecipeHparam.set_calibration_recipe">
 <span class="sig-name descname"><span class="pre">set_calibration_recipe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">recipe</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.QuantRecipeHparam.set_calibration_recipe" title="Link to this definition">#</a></dt>
@@ -826,6 +888,20 @@ the compression ratio of the recipe.</p>
 <dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.QuantRecipeHparam.solver_choices">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">solver_choices</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#modelopt.torch.quantization.algorithms.QuantRecipe" title="modelopt.torch.quantization.algorithms.QuantRecipe"><span class="pre">QuantRecipe</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.QuantRecipeHparam.solver_choices" title="Link to this definition">#</a></dt>
 <dd><p>Return choices exposed to the LP after removing an internal no-quant baseline.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.QuantRecipeHparam.weight_layouts">
+<span class="sig-name descname"><span class="pre">weight_layouts</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.QuantRecipeHparam.weight_layouts" title="Link to this definition">#</a></dt>
+<dd><p>Each quant module’s parallel state, and each weight’s size with the groups to sum it over.</p>
+<p>A plain tensor is this rank’s shard over the TP and EP groups, and a DTensor is whole over its
+mesh, as for the routed experts transformers shards expert-parallel: a weight is summed over
+the TP and EP groups its mesh leaves out. Makes no collective call.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<em>tuple</em>[<a class="reference internal" href="modelopt.torch.utils.distributed.html#modelopt.torch.utils.distributed.ParallelState" title="modelopt.torch.utils.distributed.ParallelState"><em>ParallelState</em></a> | <em>None</em>, <em>list</em>[<em>tuple</em>[<em>int</em>, <em>tuple</em>]]]]</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -854,7 +930,7 @@ still under-counts activation cost for mixed weight+activation formats.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.get_auto_quantize_config">
-<span class="sig-name descname"><span class="pre">get_auto_quantize_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">search_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.get_auto_quantize_config" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_auto_quantize_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">search_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.get_auto_quantize_config" title="Link to this definition">#</a></dt>
 <dd><p>Build a flat quant config dict from auto_quantize search_state.</p>
 <p>Re-solves for <code class="docutils literal notranslate"><span class="pre">constraints</span></code> if provided, otherwise uses the best recipe from the search.</p>
 <dl class="field-list simple">
@@ -863,10 +939,25 @@ still under-counts activation cost for mixed weight+activation formats.</p>
 <li><p><strong>search_state</strong> – The state dict returned by <code class="xref py py-func docutils literal notranslate"><span class="pre">auto_quantize()</span></code>.</p></li>
 <li><p><strong>constraints</strong> – Optional dict with <code class="docutils literal notranslate"><span class="pre">effective_bits</span></code> key to re-solve for a new target.</p></li>
 <li><p><strong>verbose</strong> – If True, prints the per-layer recipe assignments.</p></li>
+<li><p><strong>algorithm</strong> – Calibration algorithm of the returned config; <code class="docutils literal notranslate"><span class="pre">&quot;max&quot;</span></code> (with a warning) if None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>A config dict suitable for <code class="xref py py-func docutils literal notranslate"><span class="pre">quantize()</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.algorithms.merge_auto_quantize_shards">
+<span class="sig-name descname"><span class="pre">merge_auto_quantize_shards</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shard_states</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.algorithms.merge_auto_quantize_shards" title="Link to this definition">#</a></dt>
+<dd><p>Combine the states of every format shard of one search into an unsharded search state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>shard_states</strong> (<em>Sequence</em><em>[</em><em>dict</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>dict</em></p>
 </dd>
 </dl>
 </dd></dl>

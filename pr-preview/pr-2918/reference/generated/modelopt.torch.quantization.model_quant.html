@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>model_quant - Model Optimizer 0.0.1.dev1+g7b020275a</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="nn" href="modelopt.torch.quantization.nn.html" /><link rel="prev" title="model_calib" href="modelopt.torch.quantization.model_calib.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>model_quant - Model Optimizer 0.0.1.dev1+g248a4f2ba</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="nn" href="modelopt.torch.quantization.nn.html" /><link rel="prev" title="model_calib" href="modelopt.torch.quantization.model_calib.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/4_distillation.html">Distillation</a></li>
@@ -140,6 +147,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -193,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -328,12 +337,15 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.tensor_quant.html">tensor_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.utils.html">utils</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.sparsity.html">sparsity</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.attention_sparsity.html">attention_sparsity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.sparsification.html">sparsification</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.weight_sparsity.html">weight_sparsity</a></li>
 </ul>
 </li>
@@ -342,8 +354,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
@@ -360,7 +374,6 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.cpp_extension.html">cpp_extension</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.dataset_utils.html">dataset_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.distributed.html">distributed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.env.html">env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.fsdp2_utils.html">fsdp2_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.graph.html">graph</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.import_utils.html">import_utils</a></li>
@@ -410,6 +423,8 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.quantization.model_quant.enable_quantizer"><code class="docutils literal notranslate"><span class="pre">enable_quantizer()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.model_quant.fold_weight"><code class="docutils literal notranslate"><span class="pre">fold_weight()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.model_quant.get_auto_quantize_config"><code class="docutils literal notranslate"><span class="pre">get_auto_quantize_config()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.model_quant.initialize_qdq_weights"><code class="docutils literal notranslate"><span class="pre">initialize_qdq_weights()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.model_quant.merge_auto_quantize_checkpoints"><code class="docutils literal notranslate"><span class="pre">merge_auto_quantize_checkpoints()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.model_quant.postprocess_amax"><code class="docutils literal notranslate"><span class="pre">postprocess_amax()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.model_quant.print_quant_summary"><code class="docutils literal notranslate"><span class="pre">print_quant_summary()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.model_quant.quantize"><code class="docutils literal notranslate"><span class="pre">quantize()</span></code></a></li>
@@ -484,6 +499,12 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.quantization.model_quant.get_auto_quantize_config" title="modelopt.torch.quantization.model_quant.get_auto_quantize_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_auto_quantize_config</span></code></a></p></td>
 <td><p>Build a flat quant config from auto_quantize search_state.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.quantization.model_quant.initialize_qdq_weights" title="modelopt.torch.quantization.model_quant.initialize_qdq_weights"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initialize_qdq_weights</span></code></a></p></td>
+<td><p>Initialize floating latent weights from their configured fake-quantized values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.quantization.model_quant.merge_auto_quantize_checkpoints" title="modelopt.torch.quantization.model_quant.merge_auto_quantize_checkpoints"><code class="xref py py-obj docutils literal notranslate"><span class="pre">merge_auto_quantize_checkpoints</span></code></a></p></td>
+<td><p>Combine the checkpoints of every <code class="docutils literal notranslate"><span class="pre">format_shard</span></code> of one search into one checkpoint.</p></td>
+</tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.quantization.model_quant.postprocess_amax" title="modelopt.torch.quantization.model_quant.postprocess_amax"><code class="xref py py-obj docutils literal notranslate"><span class="pre">postprocess_amax</span></code></a></p></td>
 <td><p>Experimental API to postprocess the amax values after calibration.</p></td>
 </tr>
@@ -501,7 +522,7 @@ data-aria-dark="Switch to auto color mode">
 </div>
 <dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.quantization.model_quant.auto_quantize">
-<span class="sig-name descname"><span class="pre">auto_quantize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantization_formats</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_loader</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss_func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward_backward_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">disabled_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_calib_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_score_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checkpoint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module_search_spaces</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixed_quantization_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.model_quant.auto_quantize" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">auto_quantize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantization_formats</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_loader</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss_func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward_backward_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">disabled_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_calib_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_score_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checkpoint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module_search_spaces</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixed_quantization_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format_shard</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.model_quant.auto_quantize" title="Link to this definition">#</a></dt>
 <dd><p>Perform optimal per-layer quantization by searching for the best quantization formats per-layer.</p>
 <p><code class="docutils literal notranslate"><span class="pre">auto_quantize</span></code> uses sensitivity scores to rank the per-layer quantization formats and search
 for the best quantization formats per-layer. The sensitivity score can be computed with
@@ -654,7 +675,14 @@ Higher loss indicates greater sensitivity to quantization. Options are <code cla
 (default; uses gradient-based loss estimation, linear programming search, and requires
 <code class="docutils literal notranslate"><span class="pre">loss_func</span></code> or <code class="docutils literal notranslate"><span class="pre">forward_backward_step</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;kl_div&quot;</span></code> (uses KL divergence between
 unquantized and quantized outputs, relies on threshold-based binary search, and only
-requires <code class="docutils literal notranslate"><span class="pre">forward_step</span></code> returning logits), and <code class="docutils literal notranslate"><span class="pre">&quot;aumann_shapley&quot;</span></code> (path-integral
+requires <code class="docutils literal notranslate"><span class="pre">forward_step</span></code> returning logits. Its <code class="docutils literal notranslate"><span class="pre">&quot;context_quant_level&quot;</span></code> option sets
+the format the other searched groups take while one group’s candidates are scored:
+<code class="docutils literal notranslate"><span class="pre">None</span></code> (default) leaves them unquantized, <code class="docutils literal notranslate"><span class="pre">&quot;lowest&quot;</span></code> puts each at its lowest-bit
+format, and an int <code class="docutils literal notranslate"><span class="pre">k</span></code> at its <code class="docutils literal notranslate"><span class="pre">k</span></code>-th quantized format from the lowest, counting
+from 0 (so <code class="docutils literal notranslate"><span class="pre">0</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;lowest&quot;</span></code>), not counting BF16 and capped at the highest. With
+such a context, every candidate, BF16 included, is measured in it and the search uses
+linear programming, e.g. <code class="docutils literal notranslate"><span class="pre">{&quot;method&quot;:</span> <span class="pre">&quot;kl_div&quot;,</span> <span class="pre">&quot;context_quant_level&quot;:</span> <span class="pre">&quot;lowest&quot;}</span></code>),
+and <code class="docutils literal notranslate"><span class="pre">&quot;aumann_shapley&quot;</span></code> (path-integral
 damage attributions, calibrated against a directly measured reference point; label-free
 like <code class="docutils literal notranslate"><span class="pre">&quot;kl_div&quot;</span></code>, and additionally reports a <code class="docutils literal notranslate"><span class="pre">predicted_damage</span></code> estimate for the
 selected recipe). For example, use
@@ -665,7 +693,30 @@ configurations the search considers – see
 <code class="xref py py-mod docutils literal notranslate"><span class="pre">modelopt.torch.quantization._auto_quantize_shapley</span></code>.</p></li>
 <li><p><strong>checkpoint</strong> (<em>str</em><em> | </em><em>None</em>) – (Optional) Path to checkpoint file for saving/restoring auto_quantize search state.
 If the checkpoint file exists, the search state will be restored from it, skipping the
-expensive score estimation step.</p></li>
+expensive score estimation step. On several ranks each rank saves and restores a file
+of its own, which a resume needs at the same world size (for the weight search also
+from the same rank, distribution plan, parallel groups and DTensor weight placements),
+or every rank refuses it.
+The ranks must search the same layers, with the same arguments, as data, FSDP2 and
+expert parallelism shard them; pipeline-parallel stages, which do not, start over from
+a new path, as the search records no pipeline groups to compare a stage’s ranks by. One
+process refuses a weight search’s file that a run of several ranks wrote: pass its
+search state and the constraints to <a class="reference internal" href="#modelopt.torch.quantization.model_quant.get_auto_quantize_config" title="modelopt.torch.quantization.model_quant.get_auto_quantize_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_auto_quantize_config()</span></code></a> to re-solve its
+scores, which a pipeline stage’s file holds for its own layers only. So is a file that
+records no layout of a tensor- or expert-parallel DTensor weight’s shards, as one written
+before this release, or under a transformers release that loads such weights as plain
+shards, does, refused: start over from a new path, or re-solve its scores as above, with
+the costs it stored, which, in a file written before this release, count a
+tensor-parallel DTensor weight once per rank.
+Weight costs are recomputed from the model on restore (scores are kept), so a
+checkpoint saved before a cost fix solves against the current budget. The cost refresh
+itself does not write the checkpoint; a search may still save it, e.g. to finish
+calibration or scoring, or after solving (<code class="docutils literal notranslate"><span class="pre">aumann_shapley</span></code>, <code class="docutils literal notranslate"><span class="pre">cost_model=&quot;kv_cache&quot;</span></code>).
+The returned search state carries the recomputed costs, so Python callers can finalize
+from it directly. Re-solving a checkpoint saved before the fix without the model
+(<a class="reference internal" href="#modelopt.torch.quantization.model_quant.get_auto_quantize_config" title="modelopt.torch.quantization.model_quant.get_auto_quantize_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_auto_quantize_config()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">constraints</span></code>, as HF PTQ’s finalize rerun does)
+warns that its costs may be stale; such file-only workflows should rescore into a new
+checkpoint to finalize with corrected costs.</p></li>
 <li><p><strong>module_search_spaces</strong> (<em>list</em><em>[</em><em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>] </em><em>| </em><em>None</em>) – Optional module-specific candidate overrides. Each entry contains
 <code class="docutils literal notranslate"><span class="pre">module_name_patterns</span></code> (one or more glob patterns), <code class="docutils literal notranslate"><span class="pre">quantization_formats</span></code>, and
 optional <code class="docutils literal notranslate"><span class="pre">allow_no_quant</span></code> (default True). A matching entry replaces the global
@@ -680,6 +731,14 @@ at least one explicit module search space is required. The fixed baseline remain
 active while searched modules are scored, is calibrated only with its own algorithm,
 and remains part of the effective-bits numerator and denominator. This is one
 integrated AutoQuantize operation, not staged PTQ followed by AutoQuantize.</p></li>
+<li><p><strong>format_shard</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>] </em><em>| </em><em>None</em>) – Optional <code class="docutils literal notranslate"><span class="pre">(index,</span> <span class="pre">count)</span></code> to calibrate and score only every <code class="docutils literal notranslate"><span class="pre">count</span></code>-th
+searched format starting at <code class="docutils literal notranslate"><span class="pre">index</span></code> (in canonical compression order), so the
+formats can run in <code class="docutils literal notranslate"><span class="pre">count</span></code> parallel processes on the same model, data and
+arguments; formats a group holds fixed are calibrated by every shard. Each shard
+saves its scores to <code class="docutils literal notranslate"><span class="pre">checkpoint</span></code> without solving; combine the shard checkpoints
+with <a class="reference internal" href="#modelopt.torch.quantization.model_quant.merge_auto_quantize_checkpoints" title="modelopt.torch.quantization.model_quant.merge_auto_quantize_checkpoints"><code class="xref py py-func docutils literal notranslate"><span class="pre">merge_auto_quantize_checkpoints()</span></code></a> and pass the result as <code class="docutils literal notranslate"><span class="pre">checkpoint</span></code>
+to solve. Scores are per (group, format), so the merged search is the unsharded
+one. Gradient and KL-divergence methods only.</p></li>
 </ul>
 </dd>
 </dl>
@@ -719,6 +778,38 @@ Layers with the same group key share the same quantization format.</p></li>
 </span><span data-line="12"><span class="n">model</span><span class="p">,</span> <span class="n">state_dict</span> <span class="o">=</span> <span class="n">auto_quantize</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
 </span></pre></div>
 </div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>On a model distributed over several ranks – data-parallel, FSDP2-sharded, or with its
+routed experts sharded expert-parallel as
+<code class="xref py py-func docutils literal notranslate"><span class="pre">load_pretrained()</span></code> loads one – every
+rank calls <code class="docutils literal notranslate"><span class="pre">auto_quantize</span></code> on its own share of the data, and must run the same number of
+calibration and scoring batches. On a model <code class="docutils literal notranslate"><span class="pre">load_pretrained</span></code> distributed, pass
+<code class="docutils literal notranslate"><span class="pre">quantization_formats</span></code>: the default’s NVFP4 AWQ-Lite candidate keeps its calibration on
+each rank, which such a model refuses, as it refuses imatrix candidates and a format whose
+activation quantizers use a static bias; routed experts sharded expert-parallel refuse GPTQ
+candidates too, which rewrite weights, and static input scales shaped by the tokens routing
+sends them (per token, or in static blocks). A per-channel scale of their inputs needs every
+rank’s experts to receive calibration tokens. A search over several processes
+refuses a layerwise <code class="docutils literal notranslate"><span class="pre">checkpoint_dir</span></code>, which layerwise calibration keeps only in one
+process: <code class="docutils literal notranslate"><span class="pre">checkpoint</span></code> resumes the search. The scores are summed over the ranks, so every
+rank picks the same formats. In our tests, where each candidate’s calibration synced its
+statistics over the ranks, those matched what one process picks scoring every rank’s
+batches as they are, with the same loss, except where the order of floating-point sums
+tipped a near tie, but that is not guaranteed: under expert parallelism a dynamic
+activation scale covers the tokens the all-to-all pools from several ranks, and a process
+that batches the data otherwise, or averages its loss over each batch’s tokens, can pick
+other formats. Every rank must pass the same arguments, rules and checkpoint files of one
+run, and a model built alike, its modules registered in the same order, as
+<code class="docutils literal notranslate"><span class="pre">load_pretrained</span></code> builds it. On an FSDP2 or expert-parallel model the ranks fetch each
+batch together, so a data loader that fails to start or to give a batch (except under the
+<code class="docutils literal notranslate"><span class="pre">&quot;kv_cache&quot;</span></code> cost model), or runs out first, on one rank fails every rank. One rank’s
+non-finite gradients fail every rank, on an FSDP2 or expert-parallel model at the next step
+and otherwise once all have scored. Several of the search’s checks, e.g. of a pipeline
+stage’s budget, also refuse it on every rank when one rank fails them. Other failures on one
+rank, e.g. out of memory in a forward or backward, leave the others waiting, in that step’s
+collectives or the search’s next one, for the launcher (torchrun) to tear the job down.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -844,16 +935,24 @@ forwards do not re-rotate the already-folded weights.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.quantization.model_quant.get_auto_quantize_config">
-<span class="sig-name descname"><span class="pre">get_auto_quantize_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">search_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.model_quant.get_auto_quantize_config" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_auto_quantize_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">search_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.model_quant.get_auto_quantize_config" title="Link to this definition">#</a></dt>
 <dd><p>Build a flat quant config from auto_quantize search_state.</p>
 <p>Re-solves for <code class="docutils literal notranslate"><span class="pre">constraints</span></code> if provided, otherwise uses the stored best recipe.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>search_state</strong> – The state dict returned by <a class="reference internal" href="#modelopt.torch.quantization.model_quant.auto_quantize" title="modelopt.torch.quantization.model_quant.auto_quantize"><code class="xref py py-func docutils literal notranslate"><span class="pre">auto_quantize()</span></code></a>.</p></li>
+<li><p><strong>search_state</strong> – The state dict returned by <a class="reference internal" href="#modelopt.torch.quantization.model_quant.auto_quantize" title="modelopt.torch.quantization.model_quant.auto_quantize"><code class="xref py py-func docutils literal notranslate"><span class="pre">auto_quantize()</span></code></a>. Its scores pick formats
+for the layers it scored alone, a pipeline-parallel rank’s its own stage’s; the config
+also carries the fixed configuration’s patterns and the picked formats’ own, such as
+K/V-cache ones, which can match modules outside them.</p></li>
 <li><p><strong>constraints</strong> – Optional dict, e.g. <code class="docutils literal notranslate"><span class="pre">{&quot;effective_bits&quot;:</span> <span class="pre">5.5}</span></code>, to re-solve for a
 different target without re-running calibration or scoring.</p></li>
 <li><p><strong>verbose</strong> – If True, prints the per-layer recipe assignments.</p></li>
+<li><p><strong>algorithm</strong> – Calibration algorithm of the returned config (default <code class="docutils literal notranslate"><span class="pre">&quot;max&quot;</span></code>). A layerwise
+algorithm such as sequential GPTQ belongs here rather than in the search: the search
+scores each layer on its own, while sequential GPTQ makes each layer depend on the
+formats chosen before it, so it runs once the per-layer formats are frozen, on a
+fresh model with the source weights.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -875,8 +974,64 @@ different target without re-running calibration or scoring.</p></li>
 </span><span data-line="12"><span class="c1"># Or apply the same/customized config on a fresh model instance</span>
 </span><span data-line="13"><span class="c1"># fresh_model = load_model(...)</span>
 </span><span data-line="14"><span class="c1"># fresh_model = mtq.quantize(fresh_model, config, forward_loop=calibrate_loop)</span>
+</span><span data-line="15">
+</span><span data-line="16"><span class="c1"># Freeze the formats, then run sequential GPTQ on the source weights</span>
+</span><span data-line="17"><span class="n">config</span> <span class="o">=</span> <span class="n">mtq</span><span class="o">.</span><span class="n">get_auto_quantize_config</span><span class="p">(</span>
+</span><span data-line="18">    <span class="n">search_state</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="p">{</span><span class="s2">"method"</span><span class="p">:</span> <span class="s2">"gptq"</span><span class="p">,</span> <span class="s2">"layerwise"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"enable"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}}</span>
+</span><span data-line="19"><span class="p">)</span>
+</span><span data-line="20"><span class="n">fresh_model</span> <span class="o">=</span> <span class="n">mtq</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span><span class="n">load_model</span><span class="p">(</span><span class="o">...</span><span class="p">),</span> <span class="n">config</span><span class="p">,</span> <span class="n">forward_loop</span><span class="o">=</span><span class="n">calibrate_loop</span><span class="p">)</span>
 </span></pre></div>
 </div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.model_quant.initialize_qdq_weights">
+<span class="sig-name descname"><span class="pre">initialize_qdq_weights</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.model_quant.initialize_qdq_weights" title="Link to this definition">#</a></dt>
+<dd><p>Initialize floating latent weights from their configured fake-quantized values.</p>
+<p>Call once in the PTQ pipeline after calibration/restoration and before saving an
+uncompressed checkpoint for QAD. Quantizers, calibration buffers, parameter objects
+and dtypes are retained.
+Pre-scales and rotations are inverted before storing values, so subsequent forwards
+continue to apply those transforms exactly once. This is initialization, not folding:
+quantizers remain enabled. Uses already-restored calibration state without rerunning
+calibration or GPTQ. Never call on a resumed training checkpoint. GGML IQ PTQ pins its
+initial super-block scales for QAD; local scale indices, codes and signs can still change.
+Existing GPTQ/imatrix scales and importance buffers are preserved.
+Other dynamic quantizers and low-precision inverse transforms can change the effective weight;
+this API does not guarantee bitwise-identical forwards.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model</strong> (<em>Module</em>) – Calibrated fake-quantized model with uncompressed floating weights.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Module</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.model_quant.merge_auto_quantize_checkpoints">
+<span class="sig-name descname"><span class="pre">merge_auto_quantize_checkpoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shard_checkpoints</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checkpoint</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.model_quant.merge_auto_quantize_checkpoints" title="Link to this definition">#</a></dt>
+<dd><p>Combine the checkpoints of every <code class="docutils literal notranslate"><span class="pre">format_shard</span></code> of one search into one checkpoint.</p>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">checkpoint</span></code> to <a class="reference internal" href="#modelopt.torch.quantization.model_quant.auto_quantize" title="modelopt.torch.quantization.model_quant.auto_quantize"><code class="xref py py-func docutils literal notranslate"><span class="pre">auto_quantize()</span></code></a> with the shards’ other arguments (and no
+<code class="docutils literal notranslate"><span class="pre">format_shard</span></code>) to restore every format’s calibration and scores and solve. The shard files
+are memory-mapped on the CPU, so any host can merge them, and the restore moves each
+calibration onto the model’s devices. Under distributed scoring, merge each rank’s files
+separately. Shards that recorded different search setups (formats, groups, method, scoring
+options such as the KL context, cost, or calibration and scoring step counts) are refused;
+running every shard on the same weights
+and batches is up to the caller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>shard_checkpoints</strong> (<em>Sequence</em><em>[</em><em>str</em><em>]</em>) – The checkpoint file of each shard <code class="docutils literal notranslate"><span class="pre">0..count-1</span></code>, in any order.</p></li>
+<li><p><strong>checkpoint</strong> (<em>str</em>) – Output file; must not exist.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">

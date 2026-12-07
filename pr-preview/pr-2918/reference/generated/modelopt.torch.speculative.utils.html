@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>utils - Model Optimizer 0.0.1.dev1+g7b020275a</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="trace" href="modelopt.torch.trace.html" /><link rel="prev" title="speculative_decoding" href="modelopt.torch.speculative.speculative_decoding.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>utils - Model Optimizer 0.0.1.dev1+g248a4f2ba</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="trace" href="modelopt.torch.trace.html" /><link rel="prev" title="speculative_decoding" href="modelopt.torch.speculative.speculative_decoding.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/4_distillation.html">Distillation</a></li>
@@ -140,6 +147,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -193,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -328,12 +337,15 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.tensor_quant.html">tensor_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.utils.html">utils</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.sparsity.html">sparsity</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.attention_sparsity.html">attention_sparsity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.sparsification.html">sparsification</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.weight_sparsity.html">weight_sparsity</a></li>
 </ul>
 </li>
@@ -342,8 +354,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">utils</a></li>
@@ -360,7 +374,6 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.cpp_extension.html">cpp_extension</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.dataset_utils.html">dataset_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.distributed.html">distributed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.env.html">env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.fsdp2_utils.html">fsdp2_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.graph.html">graph</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.import_utils.html">import_utils</a></li>
@@ -433,6 +446,7 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.speculative.utils.get_conversation_input_ids"><code class="docutils literal notranslate"><span class="pre">get_conversation_input_ids()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.utils.get_default_attention_mask_and_position_ids"><code class="docutils literal notranslate"><span class="pre">get_default_attention_mask_and_position_ids()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.utils.get_ttt_msk_func"><code class="docutils literal notranslate"><span class="pre">get_ttt_msk_func()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.utils.is_speculative_config"><code class="docutils literal notranslate"><span class="pre">is_speculative_config()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.utils.load_vlm_or_llm"><code class="docutils literal notranslate"><span class="pre">load_vlm_or_llm()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.utils.parse_config_overrides"><code class="docutils literal notranslate"><span class="pre">parse_config_overrides()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.utils.patch_transformers5_params_loading"><code class="docutils literal notranslate"><span class="pre">patch_transformers5_params_loading()</span></code></a></li>
@@ -520,16 +534,19 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.speculative.utils.get_ttt_msk_func" title="modelopt.torch.speculative.utils.get_ttt_msk_func"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_ttt_msk_func</span></code></a></p></td>
 <td><p>Return mask function for Eagle3 Training Time Test.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.speculative.utils.load_vlm_or_llm" title="modelopt.torch.speculative.utils.load_vlm_or_llm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_vlm_or_llm</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.speculative.utils.is_speculative_config" title="modelopt.torch.speculative.utils.is_speculative_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_speculative_config</span></code></a></p></td>
+<td><p>Whether a Hugging Face config describes a speculative-decoding draft model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.speculative.utils.load_vlm_or_llm" title="modelopt.torch.speculative.utils.load_vlm_or_llm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_vlm_or_llm</span></code></a></p></td>
 <td><p>Load a VLM or LLM.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.speculative.utils.parse_config_overrides" title="modelopt.torch.speculative.utils.parse_config_overrides"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_config_overrides</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.speculative.utils.parse_config_overrides" title="modelopt.torch.speculative.utils.parse_config_overrides"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_config_overrides</span></code></a></p></td>
 <td><p>Parse a <code class="docutils literal notranslate"><span class="pre">--config_overrides</span></code> CLI value into a dict, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if not supplied.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.speculative.utils.patch_transformers5_params_loading" title="modelopt.torch.speculative.utils.patch_transformers5_params_loading"><code class="xref py py-obj docutils literal notranslate"><span class="pre">patch_transformers5_params_loading</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.speculative.utils.patch_transformers5_params_loading" title="modelopt.torch.speculative.utils.patch_transformers5_params_loading"><code class="xref py py-obj docutils literal notranslate"><span class="pre">patch_transformers5_params_loading</span></code></a></p></td>
 <td><p>Patch transformers 5.x parameter loading to preserve original <cite>requires_grad</cite> settings.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.speculative.utils.temporary_set_config_value" title="modelopt.torch.speculative.utils.temporary_set_config_value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">temporary_set_config_value</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.speculative.utils.temporary_set_config_value" title="modelopt.torch.speculative.utils.temporary_set_config_value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">temporary_set_config_value</span></code></a></p></td>
 <td><p>Context manager to temporarily change config value.</p></td>
 </tr>
 </tbody>
@@ -767,6 +784,17 @@ at each level.</p>
 <dt class="sig sig-object py" id="modelopt.torch.speculative.utils.get_ttt_msk_func">
 <span class="sig-name descname"><span class="pre">get_ttt_msk_func</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seq_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ttt_step</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.speculative.utils.get_ttt_msk_func" title="Link to this definition">#</a></dt>
 <dd><p>Return mask function for Eagle3 Training Time Test.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.utils.is_speculative_config">
+<span class="sig-name descname"><span class="pre">is_speculative_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hf_config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.speculative.utils.is_speculative_config" title="Link to this definition">#</a></dt>
+<dd><p>Whether a Hugging Face config describes a speculative-decoding draft model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>bool</em></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">

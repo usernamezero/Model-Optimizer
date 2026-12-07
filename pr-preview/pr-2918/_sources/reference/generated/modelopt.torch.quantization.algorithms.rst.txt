@@ -50,5 +50,6 @@ algorithms
    
       estimate_quant_compression
       get_auto_quantize_config
+      merge_auto_quantize_shards
    
    

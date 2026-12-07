@@ -41,6 +41,10 @@ attention\_sparsity
 
 
 
+   modelopt.torch.sparsity.attention_sparsity.searcher
+
+
+
    modelopt.torch.sparsity.attention_sparsity.sparse_attention
 
 

@@ -50,6 +50,7 @@ network
       model_to
       param_num_from_forward
       remove_bn
+      restore_training_modes
       run_forward_loop
       set_submodule
       standardize_constructor_args

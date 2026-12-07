@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>models - Model Optimizer 0.0.1.dev1+g7b020275a</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="nas" href="modelopt.torch.nas.html" /><link rel="prev" title="gemm" href="modelopt.torch.kernels.sparsity.gemm.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>models - Model Optimizer 0.0.1.dev1+g248a4f2ba</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="nas" href="modelopt.torch.nas.html" /><link rel="prev" title="gemm" href="modelopt.torch.kernels.sparsity.gemm.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/4_distillation.html">Distillation</a></li>
@@ -140,6 +147,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -193,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -328,12 +337,15 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.tensor_quant.html">tensor_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.utils.html">utils</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.sparsity.html">sparsity</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.attention_sparsity.html">attention_sparsity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.sparsification.html">sparsification</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.sparsity.weight_sparsity.html">weight_sparsity</a></li>
 </ul>
 </li>
@@ -342,8 +354,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
@@ -360,7 +374,6 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.cpp_extension.html">cpp_extension</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.dataset_utils.html">dataset_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.distributed.html">distributed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.env.html">env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.fsdp2_utils.html">fsdp2_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.graph.html">graph</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.utils.import_utils.html">import_utils</a></li>
@@ -442,15 +455,31 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.models.ModelSpec.model_type"><code class="docutils literal notranslate"><span class="pre">ModelSpec.model_type</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.ModelSpec.modeling_source"><code class="docutils literal notranslate"><span class="pre">ModelSpec.modeling_source</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.ModelSpec.moe_spec"><code class="docutils literal notranslate"><span class="pre">ModelSpec.moe_spec</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.ModelSpec.ptq_spec"><code class="docutils literal notranslate"><span class="pre">ModelSpec.ptq_spec</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#modelopt.torch.models.PTQSpec"><code class="docutils literal notranslate"><span class="pre">PTQSpec</span></code></a><ul>
+<li><a class="reference internal" href="#modelopt.torch.models.PTQSpec.__init__"><code class="docutils literal notranslate"><span class="pre">PTQSpec.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.PTQSpec.dtype_kwarg"><code class="docutils literal notranslate"><span class="pre">PTQSpec.dtype_kwarg</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.PTQSpec.fsdp2_unsupported"><code class="docutils literal notranslate"><span class="pre">PTQSpec.fsdp2_unsupported</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.PTQSpec.generate_includes_prompt"><code class="docutils literal notranslate"><span class="pre">PTQSpec.generate_includes_prompt</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.PTQSpec.generation_unsupported"><code class="docutils literal notranslate"><span class="pre">PTQSpec.generation_unsupported</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.PTQSpec.no_auto_device_map"><code class="docutils literal notranslate"><span class="pre">PTQSpec.no_auto_device_map</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.PTQSpec.no_device_map"><code class="docutils literal notranslate"><span class="pre">PTQSpec.no_device_map</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.PTQSpec.post_ptq_generation_unsupported"><code class="docutils literal notranslate"><span class="pre">PTQSpec.post_ptq_generation_unsupported</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.PTQSpec.sequential_device_map"><code class="docutils literal notranslate"><span class="pre">PTQSpec.sequential_device_map</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.PTQSpec.vlm_wrapper"><code class="docutils literal notranslate"><span class="pre">PTQSpec.vlm_wrapper</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#modelopt.torch.models.SpecSection"><code class="docutils literal notranslate"><span class="pre">SpecSection</span></code></a><ul>
 <li><a class="reference internal" href="#modelopt.torch.models.SpecSection.__init__"><code class="docutils literal notranslate"><span class="pre">SpecSection.__init__()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#modelopt.torch.models.get_ptq_spec"><code class="docutils literal notranslate"><span class="pre">get_ptq_spec()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.get_spec"><code class="docutils literal notranslate"><span class="pre">get_spec()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.get_specs"><code class="docutils literal notranslate"><span class="pre">get_specs()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.hf_model_type"><code class="docutils literal notranslate"><span class="pre">hf_model_type()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.import_model_modules"><code class="docutils literal notranslate"><span class="pre">import_model_modules()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.is_moe"><code class="docutils literal notranslate"><span class="pre">is_moe()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.list_all_possible"><code class="docutils literal notranslate"><span class="pre">list_all_possible()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.match_class_names"><code class="docutils literal notranslate"><span class="pre">match_class_names()</span></code></a></li>
@@ -508,8 +537,9 @@ Consumers resolve a spec via the registry lookups (<code class="docutils literal
 and read its sections.</p>
 <p>The per-model file is named for what it holds, not for who reads it: a model’s spec is
 general model data, and export is only its first consumer.</p>
-<p>A package may also hold <code class="docutils literal notranslate"><span class="pre">modeling_ptq.py</span></code>, the model-specific PTQ wrappers. It is not imported
-here; the HF quantization plugin imports it (see <code class="docutils literal notranslate"><span class="pre">README.md</span></code>).</p>
+<p>A package may also hold <code class="docutils literal notranslate"><span class="pre">modeling_ptq.py</span></code> and <code class="docutils literal notranslate"><span class="pre">modeling_ptq_vllm.py</span></code>, the model-specific PTQ
+wrappers for transformers and vLLM. They are not imported here; the HF and vLLM quantization
+plugins import them with <code class="docutils literal notranslate"><span class="pre">import_model_modules</span></code> (see <code class="docutils literal notranslate"><span class="pre">README.md</span></code>).</p>
 <p class="rubric">Classes</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
@@ -526,7 +556,10 @@ here; the HF quantization plugin imports it (see <code class="docutils literal n
 <tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.ModelSpec" title="modelopt.torch.models.ModelSpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ModelSpec</span></code></a></p></td>
 <td><p>The one global per-model descriptor, holding each section as an attribute.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.SpecSection" title="modelopt.torch.models.SpecSection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpecSection</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.PTQSpec" title="modelopt.torch.models.PTQSpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PTQSpec</span></code></a></p></td>
+<td><p>Subsystem section: per-model facts the Hugging Face PTQ flow needs to load and preview a model.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.SpecSection" title="modelopt.torch.models.SpecSection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpecSection</span></code></a></p></td>
 <td><p>Base class for the sections composing a <code class="docutils literal notranslate"><span class="pre">ModelSpec</span></code>.</p></td>
 </tr>
 </tbody>
@@ -536,14 +569,20 @@ here; the HF quantization plugin imports it (see <code class="docutils literal n
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.get_spec" title="modelopt.torch.models.get_spec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_spec</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.get_ptq_spec" title="modelopt.torch.models.get_ptq_spec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_ptq_spec</span></code></a></p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">model_type</span></code>'s PTQ section, or an all-default one when it has none.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.get_spec" title="modelopt.torch.models.get_spec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_spec</span></code></a></p></td>
 <td><p>Return the spec registered for <code class="docutils literal notranslate"><span class="pre">model_type</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.get_specs" title="modelopt.torch.models.get_specs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_specs</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.get_specs" title="modelopt.torch.models.get_specs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_specs</span></code></a></p></td>
 <td><p>Return all registered specs, in registration order.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.hf_model_type" title="modelopt.torch.models.hf_model_type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hf_model_type</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.hf_model_type" title="modelopt.torch.models.hf_model_type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hf_model_type</span></code></a></p></td>
 <td><p>Return the root HF model type (<code class="docutils literal notranslate"><span class="pre">model.config.model_type</span></code>), or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.import_model_modules" title="modelopt.torch.models.import_model_modules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">import_model_modules</span></code></a></p></td>
+<td><p>Import <code class="docutils literal notranslate"><span class="pre">&lt;model_type&gt;/&lt;module_name&gt;.py</span></code> from every model package that has one.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.is_moe" title="modelopt.torch.models.is_moe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_moe</span></code></a></p></td>
 <td><p>Return whether <code class="docutils literal notranslate"><span class="pre">module</span></code> is an MoE block.</p></td>
@@ -622,7 +661,7 @@ mask them.</p>
 <dd><p>The checkpoint formats (a <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>’s <code class="docutils literal notranslate"><span class="pre">quant_method</span></code>) whose experts
 <code class="docutils literal notranslate"><span class="pre">prepare</span></code> has decompress as they load, which the expert-parallel load then takes beside
 unquantized checkpoints. The plan decision runs before <code class="docutils literal notranslate"><span class="pre">prepare</span></code>, and reads this to count such
-a checkpoint one the expert-parallel load takes.</p>
+a checkpoint as one the expert-parallel load takes.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -898,7 +937,7 @@ Consumers must handle an absent section; <code class="docutils literal notransla
 <code class="docutils literal notranslate"><span class="pre">list_all_possible</span></code> already do for the lookups they cover.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="modelopt.torch.models.ModelSpec.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_transformers_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modeling_source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'transformers'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moe_spec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">export_spec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ep_spec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.models.ModelSpec.__init__" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_transformers_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modeling_source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'transformers'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moe_spec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">export_spec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ep_spec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ptq_spec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.models.ModelSpec.__init__" title="Link to this definition">#</a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -908,6 +947,7 @@ Consumers must handle an absent section; <code class="docutils literal notransla
 <li><p><strong>moe_spec</strong> (<a class="reference internal" href="#modelopt.torch.models.MoESpec" title="modelopt.torch.models.specs.MoESpec"><em>MoESpec</em></a><em> | </em><em>None</em>)</p></li>
 <li><p><strong>export_spec</strong> (<a class="reference internal" href="#modelopt.torch.models.ExportSpec" title="modelopt.torch.models.specs.ExportSpec"><em>ExportSpec</em></a><em> | </em><em>None</em>)</p></li>
 <li><p><strong>ep_spec</strong> (<a class="reference internal" href="#modelopt.torch.models.EPSpec" title="modelopt.torch.models.specs.EPSpec"><em>EPSpec</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>ptq_spec</strong> (<a class="reference internal" href="#modelopt.torch.models.PTQSpec" title="modelopt.torch.models.specs.PTQSpec"><em>PTQSpec</em></a><em> | </em><em>None</em>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -970,6 +1010,128 @@ spelling rather than a transformers one, and loading the model needs the flag.</
 <dd><p>The model’s MoE architecture facts, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a dense model.</p>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.models.ModelSpec.ptq_spec">
+<span class="sig-name descname"><span class="pre">ptq_spec</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#modelopt.torch.models.PTQSpec" title="modelopt.torch.models.specs.PTQSpec"><span class="pre">PTQSpec</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#modelopt.torch.models.ModelSpec.ptq_spec" title="Link to this definition">#</a></dt>
+<dd><p>Per-model facts of the Hugging Face PTQ flow, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the flow’s generic
+behavior fits the model. Read it through <a class="reference internal" href="#modelopt.torch.models.get_ptq_spec" title="modelopt.torch.models.get_ptq_spec"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_ptq_spec()</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modelopt.torch.models.PTQSpec">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PTQSpec</span></span><a class="headerlink" href="#modelopt.torch.models.PTQSpec" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#modelopt.torch.models.SpecSection" title="modelopt.torch.models.specs.SpecSection"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecSection</span></code></a></p>
+<p>Subsystem section: per-model facts the Hugging Face PTQ flow needs to load and preview a model.</p>
+<p>Each field stands in for a check on the model’s name that the flow would otherwise carry.
+A reason string says why the model is special and turns the behavior on, and the flow reports
+it when it acts: <code class="docutils literal notranslate"><span class="pre">None</span></code> is the flow’s generic behavior. The cause is always in the model’s
+own code or size, never in the flow, which is why it is stated here and not there.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="modelopt.torch.models.PTQSpec.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_auto_device_map</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_device_map</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype_kwarg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dtype'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sequential_device_map</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vlm_wrapper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generation_unsupported</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_ptq_generation_unsupported</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generate_includes_prompt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fsdp2_unsupported</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.models.PTQSpec.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>no_auto_device_map</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>no_device_map</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>dtype_kwarg</strong> (<em>Literal</em><em>[</em><em>'dtype'</em><em>, </em><em>'torch_dtype'</em><em>]</em>)</p></li>
+<li><p><strong>sequential_device_map</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>vlm_wrapper</strong> (<em>bool</em>)</p></li>
+<li><p><strong>generation_unsupported</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>post_ptq_generation_unsupported</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>generate_includes_prompt</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>fsdp2_unsupported</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.models.PTQSpec.dtype_kwarg">
+<span class="sig-name descname"><span class="pre">dtype_kwarg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'dtype'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'torch_dtype'</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'dtype'</span></span><a class="headerlink" href="#modelopt.torch.models.PTQSpec.dtype_kwarg" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">dtype</span></code> for transformers’
+own classes, <code class="docutils literal notranslate"><span class="pre">torch_dtype</span></code> for a checkpoint whose own code was written for the old name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The keyword the model’s loading code takes its precision by</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.models.PTQSpec.fsdp2_unsupported">
+<span class="sig-name descname"><span class="pre">fsdp2_unsupported</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#modelopt.torch.models.PTQSpec.fsdp2_unsupported" title="Link to this definition">#</a></dt>
+<dd><p>What about the model <code class="docutils literal notranslate"><span class="pre">--use_fsdp2</span></code> cannot calibrate, as the refusal lists it before
+anything loads.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.models.PTQSpec.generate_includes_prompt">
+<span class="sig-name descname"><span class="pre">generate_includes_prompt</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#modelopt.torch.models.PTQSpec.generate_includes_prompt" title="Link to this definition">#</a></dt>
+<dd><p>Why <code class="docutils literal notranslate"><span class="pre">generate()</span></code> returns the prompt with the answer though the model is encoder-decoder,
+so the preview decodes it the way a decoder-only model’s is, slicing the prompt off.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.models.PTQSpec.generation_unsupported">
+<span class="sig-name descname"><span class="pre">generation_unsupported</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#modelopt.torch.models.PTQSpec.generation_unsupported" title="Link to this definition">#</a></dt>
+<dd><p>Why the flow generates no sample, neither before nor after quantization (the preview).</p>
+<p>The samples are a sanity check on top of calibration, so a model that cannot generate them
+still quantizes and exports. <code class="docutils literal notranslate"><span class="pre">post_ptq_generation_unsupported</span></code> skips only the second one.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.models.PTQSpec.no_auto_device_map">
+<span class="sig-name descname"><span class="pre">no_auto_device_map</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#modelopt.torch.models.PTQSpec.no_auto_device_map" title="Link to this definition">#</a></dt>
+<dd><p>Why <code class="docutils literal notranslate"><span class="pre">device_map=&quot;auto&quot;</span></code> cannot be used for the model, so the flow loads it whole and moves
+it to the target device, unless the run itself asks for a sequential map.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.models.PTQSpec.no_device_map">
+<span class="sig-name descname"><span class="pre">no_device_map</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#modelopt.torch.models.PTQSpec.no_device_map" title="Link to this definition">#</a></dt>
+<dd><p>the flow loads it whole and moves it to the
+target device, whatever the run asks for.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Why no device map can be used for the model</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.models.PTQSpec.post_ptq_generation_unsupported">
+<span class="sig-name descname"><span class="pre">post_ptq_generation_unsupported</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#modelopt.torch.models.PTQSpec.post_ptq_generation_unsupported" title="Link to this definition">#</a></dt>
+<dd><p>Why the quantized model cannot generate the after-quantization sample though the original
+could, so the flow keeps the first sample and skips the second.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.models.PTQSpec.sequential_device_map">
+<span class="sig-name descname"><span class="pre">sequential_device_map</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#modelopt.torch.models.PTQSpec.sequential_device_map" title="Link to this definition">#</a></dt>
+<dd><p>Why a load on several GPUs uses <code class="docutils literal notranslate"><span class="pre">device_map=&quot;sequential&quot;</span></code> and not the balanced <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>.</p>
+<p>A single GPU keeps <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>: it cannot split what is tied, and a sequential map would only
+cap its memory.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.models.PTQSpec.vlm_wrapper">
+<span class="sig-name descname"><span class="pre">vlm_wrapper</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#modelopt.torch.models.PTQSpec.vlm_wrapper" title="Link to this definition">#</a></dt>
+<dd><p>it calibrates with image-text data by
+default, previews through the wrapper’s own chat path rather than <code class="docutils literal notranslate"><span class="pre">generate</span></code> on token ids,
+and puts the quantized language model back into the wrapper.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the flow treats the model as a VLM wrapper</p>
+</dd>
+</dl>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -991,6 +1153,22 @@ section was added and the list was not.</p>
 </dl>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.models.get_ptq_spec">
+<span class="sig-name descname"><span class="pre">get_ptq_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.models.get_ptq_spec" title="Link to this definition">#</a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">model_type</span></code>’s PTQ section, or an all-default one when it has none.</p>
+<p>The default section is the flow’s generic behavior, so the flow reads one answer for every
+model, registered or not, instead of handling an absent spec and an absent section apart.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model_type</strong> (<em>str</em><em> | </em><em>None</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#modelopt.torch.models.PTQSpec" title="modelopt.torch.models.specs.PTQSpec"><em>PTQSpec</em></a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -1027,6 +1205,27 @@ is the key for <code class="docutils literal notranslate"><span class="pre">get_
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.models.import_model_modules">
+<span class="sig-name descname"><span class="pre">import_model_modules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.models.import_model_modules" title="Link to this definition">#</a></dt>
+<dd><p>Import <code class="docutils literal notranslate"><span class="pre">&lt;model_type&gt;/&lt;module_name&gt;.py</span></code> from every model package that has one.</p>
+<p>The quantization plugins load the model-specific PTQ wrappers this way (<code class="docutils literal notranslate"><span class="pre">modeling_ptq</span></code> for
+transformers, <code class="docutils literal notranslate"><span class="pre">modeling_ptq_vllm</span></code> for vLLM), so they name no model: such a module registers
+its wrappers on import, and adding one needs no list entry. Packages are visited in name
+order, so the registration order is the same on every run, and each import is guarded on its
+own, so a module that fails to import leaves the others registered. Packages and modules are
+found through the import system rather than as files on disk, so a zipped or bytecode-only
+install finds them too.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>module_name</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
 </dd>
 </dl>
 </dd></dl>

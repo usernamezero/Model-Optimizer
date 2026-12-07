@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AutoCast (ONNX) - Model Optimizer 0.0.1.dev1+g7b020275a</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Autotune (ONNX)" href="9_autotune.html" /><link rel="prev" title="NAS" href="7_nas.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AutoCast (ONNX) - Model Optimizer 0.0.1.dev1+g248a4f2ba</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Autotune (ONNX)" href="9_autotune.html" /><link rel="prev" title="NAS" href="7_nas.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="4_distillation.html">Distillation</a></li>
@@ -140,6 +147,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/modelopt.env.html">env</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/generated/modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../reference/generated/modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -193,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/generated/modelopt.torch.html">torch</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -328,12 +337,15 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.qtensor.html">qtensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.repair.html">repair</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.tensor_quant.html">tensor_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.utils.html">utils</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.html">sparsity</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.attention_sparsity.html">attention_sparsity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.sparsification.html">sparsification</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.sparsity.weight_sparsity.html">weight_sparsity</a></li>
 </ul>
 </li>
@@ -342,8 +354,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.utils.html">utils</a></li>
@@ -360,7 +374,6 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.cpp_extension.html">cpp_extension</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.dataset_utils.html">dataset_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.distributed.html">distributed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.env.html">env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.fsdp2_utils.html">fsdp2_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.graph.html">graph</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.utils.import_utils.html">import_utils</a></li>
@@ -455,21 +468,22 @@ nodes.</p>
 </span><span data-line="2">                                        <span class="p">[</span><span class="o">--</span><span class="n">output_path</span> <span class="n">OUTPUT_PATH</span><span class="p">]</span>
 </span><span data-line="3">                                        <span class="p">[</span><span class="o">--</span><span class="n">low_precision_type</span> <span class="p">{</span><span class="n">fp16</span><span class="p">,</span><span class="n">bf16</span><span class="p">}]</span>
 </span><span data-line="4">                                        <span class="p">[</span><span class="o">--</span><span class="n">calibration_data</span> <span class="n">CALIBRATION_DATA</span><span class="p">]</span>
-</span><span data-line="5">                                        <span class="p">[</span><span class="o">--</span><span class="n">nodes_to_exclude</span> <span class="p">[</span><span class="n">NODES_TO_EXCLUDE</span> <span class="o">...</span><span class="p">]]</span>
-</span><span data-line="6">                                        <span class="p">[</span><span class="o">--</span><span class="n">op_types_to_exclude</span> <span class="p">[</span><span class="n">OP_TYPES_TO_EXCLUDE</span> <span class="o">...</span><span class="p">]]</span>
-</span><span data-line="7">                                        <span class="p">[</span><span class="o">--</span><span class="n">nodes_to_include</span> <span class="p">[</span><span class="n">NODES_TO_INCLUDE</span> <span class="o">...</span><span class="p">]]</span>
-</span><span data-line="8">                                        <span class="p">[</span><span class="o">--</span><span class="n">op_types_to_include</span> <span class="p">[</span><span class="n">OP_TYPES_TO_INCLUDE</span> <span class="o">...</span><span class="p">]]</span>
-</span><span data-line="9">                                        <span class="p">[</span><span class="o">--</span><span class="n">data_max</span> <span class="n">DATA_MAX</span><span class="p">]</span>
-</span><span data-line="10">                                        <span class="p">[</span><span class="o">--</span><span class="n">init_max</span> <span class="n">INIT_MAX</span><span class="p">]</span>
-</span><span data-line="11">                                        <span class="p">[</span><span class="o">--</span><span class="n">init_conversion_max_bytes</span> <span class="n">INIT_CONVERSION_MAX_BYTES</span><span class="p">]</span>
-</span><span data-line="12">                                        <span class="p">[</span><span class="o">--</span><span class="n">max_depth_of_reduction</span> <span class="n">MAX_DEPTH_OF_REDUCTION</span><span class="p">]</span>
-</span><span data-line="13">                                        <span class="p">[</span><span class="o">--</span><span class="n">keep_io_types</span><span class="p">]</span>
-</span><span data-line="14">                                        <span class="p">[</span><span class="o">--</span><span class="n">log_level</span> <span class="p">{</span><span class="n">DEBUG</span><span class="p">,</span><span class="n">INFO</span><span class="p">,</span><span class="n">WARNING</span><span class="p">,</span><span class="n">ERROR</span><span class="p">,</span><span class="n">CRITICAL</span><span class="p">}]</span>
-</span><span data-line="15">                                        <span class="p">[</span><span class="o">--</span><span class="n">providers</span> <span class="n">PROVIDERS</span> <span class="p">[</span><span class="n">PROVIDERS</span> <span class="o">...</span><span class="p">]]</span>
-</span><span data-line="16">                                        <span class="p">[</span><span class="o">--</span><span class="n">trt_plugins</span> <span class="n">TRT_PLUGINS</span> <span class="p">[</span><span class="n">TRT_PLUGINS</span> <span class="o">...</span><span class="p">]]</span>
-</span><span data-line="17">                                        <span class="p">[</span><span class="o">--</span><span class="n">trt_plugins_precision</span> <span class="n">TRT_PLUGINS_PRECISION</span> <span class="p">[</span><span class="n">TRT_PLUGINS_PRECISION</span> <span class="o">...</span><span class="p">]]</span>
-</span><span data-line="18">                                        <span class="p">[</span><span class="o">--</span><span class="n">opset</span> <span class="n">OPSET</span><span class="p">]</span>
-</span><span data-line="19">                                        <span class="p">[</span><span class="o">--</span><span class="n">use_standalone_type_inference</span><span class="p">]</span>
+</span><span data-line="5">                                        <span class="p">[</span><span class="o">--</span><span class="n">calibrate_per_node</span><span class="p">]</span>
+</span><span data-line="6">                                        <span class="p">[</span><span class="o">--</span><span class="n">nodes_to_exclude</span> <span class="p">[</span><span class="n">NODES_TO_EXCLUDE</span> <span class="o">...</span><span class="p">]]</span>
+</span><span data-line="7">                                        <span class="p">[</span><span class="o">--</span><span class="n">op_types_to_exclude</span> <span class="p">[</span><span class="n">OP_TYPES_TO_EXCLUDE</span> <span class="o">...</span><span class="p">]]</span>
+</span><span data-line="8">                                        <span class="p">[</span><span class="o">--</span><span class="n">nodes_to_include</span> <span class="p">[</span><span class="n">NODES_TO_INCLUDE</span> <span class="o">...</span><span class="p">]]</span>
+</span><span data-line="9">                                        <span class="p">[</span><span class="o">--</span><span class="n">op_types_to_include</span> <span class="p">[</span><span class="n">OP_TYPES_TO_INCLUDE</span> <span class="o">...</span><span class="p">]]</span>
+</span><span data-line="10">                                        <span class="p">[</span><span class="o">--</span><span class="n">data_max</span> <span class="n">DATA_MAX</span><span class="p">]</span>
+</span><span data-line="11">                                        <span class="p">[</span><span class="o">--</span><span class="n">init_max</span> <span class="n">INIT_MAX</span><span class="p">]</span>
+</span><span data-line="12">                                        <span class="p">[</span><span class="o">--</span><span class="n">init_conversion_max_bytes</span> <span class="n">INIT_CONVERSION_MAX_BYTES</span><span class="p">]</span>
+</span><span data-line="13">                                        <span class="p">[</span><span class="o">--</span><span class="n">max_depth_of_reduction</span> <span class="n">MAX_DEPTH_OF_REDUCTION</span><span class="p">]</span>
+</span><span data-line="14">                                        <span class="p">[</span><span class="o">--</span><span class="n">keep_io_types</span><span class="p">]</span>
+</span><span data-line="15">                                        <span class="p">[</span><span class="o">--</span><span class="n">log_level</span> <span class="p">{</span><span class="n">DEBUG</span><span class="p">,</span><span class="n">INFO</span><span class="p">,</span><span class="n">WARNING</span><span class="p">,</span><span class="n">ERROR</span><span class="p">,</span><span class="n">CRITICAL</span><span class="p">}]</span>
+</span><span data-line="16">                                        <span class="p">[</span><span class="o">--</span><span class="n">providers</span> <span class="n">PROVIDERS</span> <span class="p">[</span><span class="n">PROVIDERS</span> <span class="o">...</span><span class="p">]]</span>
+</span><span data-line="17">                                        <span class="p">[</span><span class="o">--</span><span class="n">trt_plugins</span> <span class="n">TRT_PLUGINS</span> <span class="p">[</span><span class="n">TRT_PLUGINS</span> <span class="o">...</span><span class="p">]]</span>
+</span><span data-line="18">                                        <span class="p">[</span><span class="o">--</span><span class="n">trt_plugins_precision</span> <span class="n">TRT_PLUGINS_PRECISION</span> <span class="p">[</span><span class="n">TRT_PLUGINS_PRECISION</span> <span class="o">...</span><span class="p">]]</span>
+</span><span data-line="19">                                        <span class="p">[</span><span class="o">--</span><span class="n">opset</span> <span class="n">OPSET</span><span class="p">]</span>
+</span><span data-line="20">                                        <span class="p">[</span><span class="o">--</span><span class="n">use_standalone_type_inference</span><span class="p">]</span>
 </span></pre></div>
 </div>
 <section id="python-m-modelopt.onnx.autocast-named-arguments">
@@ -488,6 +502,10 @@ nodes.</p>
 </dd>
 <dt><kbd>--calibration_data, -d</kbd></dt>
 <dd><p>File path to inputs for reference runner. Supports: (1) NPZ file for single batch, (2) Directory containing multiple NPZ files for multi-batch calibration, (3) Polygraphy JSON file (supports multiple batches). Multi-batch calibration aggregates statistics across all batches for more robust precision conversion decisions. If not provided, random inputs will be used.</p>
+</dd>
+<dt><kbd>--calibrate_per_node</kbd></dt>
+<dd><p>Run calibration node by node to reduce peak memory consumption, at the cost of longer calibration time.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--nodes_to_exclude, -ne</kbd></dt>
 <dd><p>List of regex patterns to match node names that should remain in FP32</p>
@@ -568,16 +586,17 @@ nodes.</p>
 </span><span data-line="13">   <span class="n">init_max</span><span class="o">=</span><span class="mi">65504</span><span class="p">,</span>                       <span class="c1"># threshold for initializers</span>
 </span><span data-line="14">   <span class="n">keep_io_types</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>                  <span class="c1"># whether to preserve input/output types</span>
 </span><span data-line="15">   <span class="n">calibration_data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>                <span class="c1"># optional path to input data file</span>
-</span><span data-line="16">   <span class="n">init_conversion_max_bytes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>       <span class="c1"># maximum size in bytes for initializer conversion</span>
-</span><span data-line="17">   <span class="n">providers</span><span class="o">=</span><span class="p">[</span><span class="s2">"cpu"</span><span class="p">],</span>                    <span class="c1"># list of Execution Providers for ONNX-Runtime backend</span>
-</span><span data-line="18">   <span class="n">trt_plugins</span><span class="o">=</span><span class="p">[],</span>                       <span class="c1"># list of TensorRT plugin library paths in .so format</span>
-</span><span data-line="19">   <span class="n">max_depth_of_reduction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>          <span class="c1"># maximum depth of reduction allowed in low precision</span>
-</span><span data-line="20">   <span class="n">opset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>                           <span class="c1"># optional target ONNX opset version (default: 13 for fp16, 22 for bf16)</span>
-</span><span data-line="21">   <span class="n">use_standalone_type_inference</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># use standalone type inference instead of ONNX's infer_shapes (WAR)</span>
-</span><span data-line="22"><span class="p">)</span>
-</span><span data-line="23">
-</span><span data-line="24"><span class="c1"># Save the converted model</span>
-</span><span data-line="25"><span class="n">onnx</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">converted_model</span><span class="p">,</span> <span class="s2">"converted_model.onnx"</span><span class="p">)</span>
+</span><span data-line="16">   <span class="n">calibrate_per_node</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>             <span class="c1"># run calibration node by node to reduce peak memory</span>
+</span><span data-line="17">   <span class="n">init_conversion_max_bytes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>       <span class="c1"># maximum size in bytes for initializer conversion</span>
+</span><span data-line="18">   <span class="n">providers</span><span class="o">=</span><span class="p">[</span><span class="s2">"cpu"</span><span class="p">],</span>                    <span class="c1"># list of Execution Providers for ONNX-Runtime backend</span>
+</span><span data-line="19">   <span class="n">trt_plugins</span><span class="o">=</span><span class="p">[],</span>                       <span class="c1"># list of TensorRT plugin library paths in .so format</span>
+</span><span data-line="20">   <span class="n">max_depth_of_reduction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>          <span class="c1"># maximum depth of reduction allowed in low precision</span>
+</span><span data-line="21">   <span class="n">opset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>                           <span class="c1"># optional target ONNX opset version (default: 13 for fp16, 22 for bf16)</span>
+</span><span data-line="22">   <span class="n">use_standalone_type_inference</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># use standalone type inference instead of ONNX's infer_shapes (WAR)</span>
+</span><span data-line="23"><span class="p">)</span>
+</span><span data-line="24">
+</span><span data-line="25"><span class="c1"># Save the converted model</span>
+</span><span data-line="26"><span class="n">onnx</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">converted_model</span><span class="p">,</span> <span class="s2">"converted_model.onnx"</span><span class="p">)</span>
 </span></pre></div>
 </div>
 </section>
@@ -600,7 +619,8 @@ nodes.</p>
 <li><p>Use <code class="docutils literal notranslate"><span class="pre">nodes_to_include</span></code> and <code class="docutils literal notranslate"><span class="pre">op_types_to_include</span></code> to force-include nodes in low precision, even if they would otherwise be excluded.</p></li>
 <li><p>Default classification rules. Nodes that meet any of these rules will be kept in high precision:
 - Node I/O magnitudes are higher than <code class="docutils literal notranslate"><span class="pre">data_max</span></code> (default: 512). Due to precision limitations, compute of high magnitude tensors in low precision might not be accurate. The unit in last place (ULP) for 512 is 0.5, for 1024 it is 1.0, etc.
-- Initializers magnitudes are higher than <code class="docutils literal notranslate"><span class="pre">init_max</span></code> (default: 65504). Initializers are often used for non-compute intensive operations and are more likely to be controlled by the user. However, values above <code class="docutils literal notranslate"><span class="pre">init_max</span></code> will cause overflow, therefore they are kept in high precision.</p></li>
+- Initializers magnitudes are higher than <code class="docutils literal notranslate"><span class="pre">init_max</span></code> (default: 65504). Initializers are often used for non-compute intensive operations and are more likely to be controlled by the user. However, values above <code class="docutils literal notranslate"><span class="pre">init_max</span></code> will cause overflow, therefore they are kept in high precision.
+- The variance of a decomposed RMSNorm, or of a decomposed LayerNorm that AutoCast does not fuse into <code class="docutils literal notranslate"><span class="pre">LayerNormalization</span></code>: <code class="docutils literal notranslate"><span class="pre">Pow(x,</span> <span class="pre">2)</span></code> or <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">*</span> <span class="pre">x</span></code> followed by <code class="docutils literal notranslate"><span class="pre">ReduceMean</span></code>, <code class="docutils literal notranslate"><span class="pre">Add</span></code> and <code class="docutils literal notranslate"><span class="pre">Sqrt</span></code>. Squaring overflows FP16 once <code class="docutils literal notranslate"><span class="pre">|x|</span></code> exceeds about 256, which LLM activations often do even when random data does not show it. The rule also applies to BF16 and with calibration data, for precision, as <code class="docutils literal notranslate"><span class="pre">torch.autocast</span></code> keeps <code class="docutils literal notranslate"><span class="pre">pow</span></code> and <code class="docutils literal notranslate"><span class="pre">rsqrt</span></code> in FP32. To opt out, match these nodes by name with <code class="docutils literal notranslate"><span class="pre">nodes_to_include</span></code>, for example <code class="docutils literal notranslate"><span class="pre">r&quot;.*norm/(Pow|ReduceMean|Add|Sqrt)&quot;</span></code> for Hugging Face exports; <code class="docutils literal notranslate"><span class="pre">op_types_to_include</span></code> would also force every other node of those types to low precision. <code class="docutils literal notranslate"><span class="pre">nodes_to_include</span></code> also overrides the <code class="docutils literal notranslate"><span class="pre">data_max</span></code> and <code class="docutils literal notranslate"><span class="pre">init_max</span></code> checks for the matched nodes, so with calibration data it can put norms in low precision that AutoCast would otherwise keep in FP32.</p></li>
 </ul>
 <dl class="simple">
 <dt>Additional classification rules (disabled by default):</dt><dd><ul class="simple">
@@ -679,6 +699,18 @@ Operations with higher reduction depths (e.g., large matrix multiplications, con
 <li><p>Initializers larger than <code class="docutils literal notranslate"><span class="pre">--init_conversion_max_bytes</span></code> will be converted at runtime (using a cast operation).</p></li>
 </ul>
 </li>
+<li><p><strong>Large Calibration Activations</strong></p>
+<ul class="simple">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">--calibrate_per_node</span></code> when retaining every intermediate activation during calibration exceeds available
+memory.</p></li>
+<li><p>Per-node calibration executes and releases one node at a time while keeping only tensors still needed by
+downstream nodes. It produces the same tensor range statistics for deterministic graphs but takes longer because
+it creates a separate ONNX Runtime session for each node and calibration batch.</p></li>
+<li><p>For stochastic nodes, each fresh session restarts the random state. Seeded random operators therefore repeat
+their first sample in every batch, so their aggregated range statistics and those of downstream consumers can
+differ from default calibration.</p></li>
+</ul>
+</li>
 <li><p><strong>TensorRT custom op support</strong></p>
 <ul class="simple">
 <li><p>Refer to <a class="reference internal" href="_onnx_quantization.html#ort-ep-requirements"><span class="std std-ref">TensorRT Execution Provider requirements</span></a>.</p></li>
@@ -735,6 +767,10 @@ Operations with higher reduction depths (e.g., large matrix multiplications, con
 </div>
 <p>Bypass data magnitude check and keep specific node names in FP32:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">python<span class="w"> </span>-m<span class="w"> </span>modelopt.onnx.autocast<span class="w"> </span>--onnx_path<span class="w"> </span>model.onnx<span class="w"> </span>--data_max<span class="w"> </span>inf<span class="w"> </span>--nodes_to_exclude<span class="w"> </span><span class="s2">".*attn.*"</span>
+</span></pre></div>
+</div>
+<p>Reduce peak calibration memory for a large model:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">python<span class="w"> </span>-m<span class="w"> </span>modelopt.onnx.autocast<span class="w"> </span>--onnx_path<span class="w"> </span>model.onnx<span class="w"> </span>--calibrate_per_node
 </span></pre></div>
 </div>
 <p>Limit depth of reduction for precision-sensitive operations:</p>

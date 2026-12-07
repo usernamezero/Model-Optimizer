@@ -21,6 +21,10 @@ trtllm
 
 
 
+   modelopt.torch.export.trtllm.enc_dec
+
+
+
    modelopt.torch.export.trtllm.hf_config_map
 
 

@@ -44,7 +44,9 @@ lora
    .. autosummary::
       :nosignatures:
    
+      enable_quant_input_gradients
       enable_quant_lora
+      has_quant_lora
       merge_quant_lora
    
    

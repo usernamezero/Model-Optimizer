@@ -44,6 +44,8 @@ model\_quant
       enable_quantizer
       fold_weight
       get_auto_quantize_config
+      initialize_qdq_weights
+      merge_auto_quantize_checkpoints
       postprocess_amax
       print_quant_summary
       quantize

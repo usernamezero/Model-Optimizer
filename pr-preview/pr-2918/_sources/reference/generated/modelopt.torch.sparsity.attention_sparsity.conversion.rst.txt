@@ -43,6 +43,7 @@ conversion
       export_config_producer
       export_sparse_attention_config
       export_threshold_scale_factor
+      get_sparse_attention_mode_state
       is_attn_sparsified
       print_sparse_attention_summary
       replace_sparse_attention_modules
